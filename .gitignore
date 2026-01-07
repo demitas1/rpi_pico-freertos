@@ -1,0 +1,31 @@
+# Build outputs
+build/
+*.elf
+*.uf2
+*.bin
+*.hex
+*.map
+*.dis
+
+# Dependencies (cloned separately)
+pico-deps/pico-sdk/
+pico-deps/FreeRTOS-Kernel/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Generated configs
+sdkconfig
+sdkconfig.old

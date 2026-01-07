@@ -1,0 +1,22 @@
+services:
+  pico-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pico_freertos_container
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - TZ=Asia/Tokyo
+      - HOME=/tmp
+      - PICO_SDK_PATH=/pico-deps/pico-sdk
+      - FREERTOS_KERNEL_PATH=/pico-deps/FreeRTOS-Kernel
+    volumes:
+      # プロジェクトディレクトリ
+      - ./projects:/projects
+      # 依存関係（pico-sdk, FreeRTOS-Kernel）
+      - ../pico-deps:/pico-deps:ro
+      # USB デバイスアクセス（書き込み・picotool用）
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+    tty: true
+    stdin_open: true
