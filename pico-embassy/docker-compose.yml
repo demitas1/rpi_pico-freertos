@@ -1,0 +1,27 @@
+services:
+  pico-embassy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: pico-embassy-dev
+    container_name: pico_embassy_container
+    volumes:
+      - ./projects:/projects
+      # Bind-mount host ~/.cargo to reuse cache and avoid permission issues
+      # (host UID matches developer UID in container)
+      - ${HOME}/.cargo/registry:/home/developer/.cargo/registry
+      - ${HOME}/.cargo/git:/home/developer/.cargo/git
+      # USB device access (Picoprobe and BOOTSEL mode)
+      - /dev/bus/usb:/dev/bus/usb
+      # sysfs: required by probe-rs to resolve USB parent device info
+      - /sys:/sys:ro
+    privileged: true
+    tty: true
+    stdin_open: true
+    working_dir: /projects
+    environment:
+      - TZ=Asia/Tokyo
+      - TERM=xterm-256color

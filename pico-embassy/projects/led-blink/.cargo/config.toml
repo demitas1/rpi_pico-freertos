@@ -1,0 +1,21 @@
+# ---- Target selection ----
+# Pico 2 (RP2350, Cortex-M33, with FPU): currently active
+[build]
+target = "thumbv8m.main-none-eabihf"
+
+# Pico (RP2040, Cortex-M0+): uncomment below and comment out the line above
+# [build]
+# target = "thumbv6m-none-eabi"
+
+# ---- Runner (probe-rs via Picoprobe) ----
+# Pico 2 (RP2350)
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = "probe-rs run --chip RP235x"
+
+# Pico (RP2040): replace the runner line above with:
+# runner = "probe-rs run --chip RP2040"
+
+# Linker flags are set in build.rs (cargo:rustc-link-arg-bins) instead of here.
+
+[env]
+DEFMT_LOG = "debug"
